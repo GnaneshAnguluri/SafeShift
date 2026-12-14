@@ -2,6 +2,8 @@
 
 Role-based hospital safety demo with a shared Doctor, Guard and Control Room workflow and a separate Evidence Reviewer workspace.
 
+**Live Demo:** https://safe-shift-five.vercel.app/
+
 ## Run locally
 
 1. Install Node.js 24 or later.
