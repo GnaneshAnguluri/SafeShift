@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 
-const API_BASE = 'http://localhost:4000';
-const WS_BASE = 'ws://localhost:4000';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+const WS_BASE =
+  import.meta.env.VITE_WS_URL ||
+  API_BASE.replace(/^http/, 'ws');
 
 export async function apiRequest(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
