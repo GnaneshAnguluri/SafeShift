@@ -1,0 +1,11 @@
+{
+  "name": "safeshift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && node scripts/local-server.mjs"
+  }
+}

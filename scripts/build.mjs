@@ -1,0 +1,14 @@
+import {mkdir, readFile, rm, writeFile, copyFile} from 'node:fs/promises';
+const root=new URL('../',import.meta.url);
+const resolve=path=>new URL(path,root);
+const files = { '/':'index.html', '/style.css':'style.css','/app.mjs':'app.mjs','/engine.mjs':'engine.mjs','/location.mjs':'location.mjs','/campus-map.mjs':'campus-map.mjs','/i18n.mjs':'i18n.mjs'};
+const assets = {};
+for (const [path,file] of Object.entries(files)) assets[path]=await readFile(resolve('web/'+file),'utf8');
+const worker = await readFile(resolve('worker/index.js'),'utf8');
+const consoleApi = await readFile(resolve('worker/console.js'),'utf8');
+const engine = assets['/engine.mjs'].replace(/^export /gm,'');
+await rm(resolve('dist'),{recursive:true,force:true});
+await mkdir(resolve('dist/server'),{recursive:true});
+await mkdir(resolve('dist/.openai'),{recursive:true});
+await writeFile(resolve('dist/server/index.js'),'const assets = '+JSON.stringify(assets)+';\n'+engine+'\n'+consoleApi+'\n'+worker);
+await copyFile(resolve('.openai/hosting.json'),resolve('dist/.openai/hosting.json'));

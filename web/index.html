@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SafeShift hospital night-duty safety demo">
+  <title>SafeShift · Night-duty safety</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <section id="entry" class="entry-shell">
+    <div class="entry-brand">
+      <span class="brand-icon" aria-hidden="true">✚</span>
+      <h1>SafeShift</h1>
+      <p>City General · Hospital night-duty safety</p>
+    </div>
+    <div class="entry-card">
+      <h2>Staff sign in</h2>
+      <p>Sign in to open your workspace.</p>
+      <form id="login-form">
+        <label class="field" for="username">Username</label><input id="username" name="username" autocomplete="username" required maxlength="48">
+        <label class="field" for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="80">
+        <p id="login-status" class="login-status" role="status">Checking your session…</p>
+        <button class="button primary full" id="sign-in" type="submit">Sign in</button>
+      </form>
+      <details class="entry-demo" open><summary>Demo accounts</summary><p>Choose an account to fill the demo sign-in form.</p>
+        <div class="entry-roles">
+          <button class="button" type="button" data-demo-account="doctor">Doctor</button>
+          <button class="button" type="button" data-demo-account="guard-rajesh">Guard · Rajesh</button>
+          <button class="button" type="button" data-demo-account="guard-vikram">Guard · Vikram</button>
+          <button class="button" type="button" data-demo-account="control">Control Room</button>
+          <button class="button" type="button" data-demo-account="review">Evidence Reviewer</button>
+        </div>
+      </details>
+    </div>
+  </section>
+  <div class="layout" id="workspace" hidden>
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="#main"><span class="brand-icon" aria-hidden="true">✚</span><span>SafeShift<small>Hospital safety workspace</small></span></a>
+      <div class="hospital"><span class="hospital-icon" aria-hidden="true">▥</span><span><strong>City General</strong><small>Night duty · 21:00–07:00</small></span></div>
+      <p class="nav-heading">Your workspace</p>
+      <nav id="roles" aria-label="Your workspace"></nav>
+      <div class="sidebar-bottom"><span class="sample-label">Demo environment</span><p>Sample staff and rooms. Emergency dispatch is simulated.</p></div>
+    </aside>
+    <div class="body">
+      <header class="top"><span id="breadcrumb"></span><div class="top-tools"><span class="demo-tag">Demo mode</span><label id="language-field" class="language-field" hidden><span class="sr-only">Language</span><select id="language" aria-label="Language"><option value="en">English</option><option value="hi">हिंदी</option><option value="hinglish">Hinglish</option></select></label><button id="scenario-button" type="button" class="button small" data-action="scenario">Demo controls</button><button type="button" class="button small" data-action="logout">Sign out</button></div></header>
+      <main id="main" tabindex="-1"></main>
+      <footer>SafeShift <span>·</span> City General night-duty demo</footer>
+    </div>
+  </div>
+  <dialog id="location-dialog" aria-labelledby="gps-dialog-title"></dialog>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  <noscript>This demo requires JavaScript.</noscript>
+</body>
+</html>
